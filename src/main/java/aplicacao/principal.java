@@ -85,6 +85,23 @@ public class principal {
     private AudioClip somPadrao;
     private AudioClip somPomodoro;
 
+    // Método de teste rápido
+    private void testeRapido() {
+        // Valores em segundos para teste
+        tempoFoco = 1;        // 2 segundos de foco
+        tempoPausaCurta = 1;  // 1 segundo de pausa curta
+        tempoPausaLonga = 1;  // 1 segundo de pausa longa
+        ciclosTotal = 8;      // apenas 2 ciclos para teste
+
+        // Ajusta o timer para iniciar
+        tempoTotal = tempoFoco;
+        tempoRestante = tempoTotal;
+
+        // Atualiza UI
+        atualizarTimer();
+        atualizarArcos();
+        atualizarFocoLabel();
+    }
 
     @FXML
     public void initialize() {
@@ -158,12 +175,10 @@ public class principal {
         somPadrao = new AudioClip(getClass().getResource("/sons/alarm-default.wav").toString());
         somPomodoro = new AudioClip(getClass().getResource("/sons/alarm-pomodoro.wav").toString());
         
-        // Evita o delay dos sons
-        somPadrao.play(0.00001);
-        somPadrao.stop();
+        somPadrao.setVolume(1.0);
+        somPomodoro.setVolume(1.0);
 
-        somPomodoro.play(0.00001);
-        somPomodoro.stop();
+        testeRapido();
     }
 
     private void atualizarArcos() {
@@ -200,10 +215,10 @@ public class principal {
 
             if (tempoRestante <= 0) {
                 timeline.stop();
-
-                if (cicloAtual >= ciclosTotal && etapa == 0) {
-                    somPadrao.play();
-                }
+                
+                if (somPadrao != null) somPadrao.play();
+                
+                proximaEtapa();
                 
                 // Animação volta para o estado parado
                 statusImage.setImage(imgParado);
@@ -224,8 +239,6 @@ public class principal {
                     
                     sequenciaLabel.setText(String.valueOf(streakManager.getStreak()));
                 }
-
-                proximaEtapa(); // Confere na parte lógica se deve ir para a próxima etapa (sistema de avanço automático)
             }
         }));
 
@@ -399,18 +412,13 @@ public class principal {
     private void finalizarPomodoro() {
         System.out.println("Todos os ciclos concluídos!");
 
-        btnStart.setVisible(false);
-        btnPause.setVisible(false);
-        btnReset.setVisible(false);
-
-        somPomodoro.play();
         pomodoroFinalizado = true;
-        
 
         if (timeline != null) {
             timeline.stop();
             timeline = null;
         }
+        
         timerRodando = false;
         
         // Atualiza streak
@@ -428,6 +436,7 @@ public class principal {
 
         btnPause.setVisible(false);
         btnStart.setVisible(true);
+        btnReset.setVisible(false);
 
         if (tarefaSelecionada != null) {
             taskList.getChildren().remove(tarefaSelecionada);
@@ -443,6 +452,10 @@ public class principal {
             textoTarefaSelecionada = null;
         }
 
+        if (somPomodoro != null) {
+            somPomodoro.play();
+        }
+        
         Platform.runLater(() -> {
             javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
                 javafx.scene.control.Alert.AlertType.INFORMATION

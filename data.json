@@ -1,10 +1,10 @@
 {
   "resumo": {
-    "totalFocoMinutosHoje": 17,
-    "ciclosHoje": 4,
-    "pomodorosHoje": 17,
-    "progressoDiario": 0.2833333333333333,
-    "ultimoDia": "2025-12-01",
+    "totalFocoMinutosHoje": 0,
+    "ciclosHoje": 0,
+    "pomodorosHoje": 0,
+    "progressoDiario": 0.0,
+    "ultimoDia": "2025-12-06",
     "streak": 1
   },
   "config": {
@@ -17,6 +17,6 @@
   },
   "tasks": [],
   "tasksConcluidas": [],
-  "streak": 2,
-  "ultimoDiaCompleto": "2025-12-01"
+  "streak": 0,
+  "ultimoDiaCompleto": "2025-12-06"
 }
