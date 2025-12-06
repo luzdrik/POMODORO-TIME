@@ -85,24 +85,6 @@ public class principal {
     private AudioClip somPadrao;
     private AudioClip somPomodoro;
 
-    // Método de teste rápido
-    private void testeRapido() {
-        // Valores em segundos para teste
-        tempoFoco = 1;        // 2 segundos de foco
-        tempoPausaCurta = 1;  // 1 segundo de pausa curta
-        tempoPausaLonga = 1;  // 1 segundo de pausa longa
-        ciclosTotal = 8;      // apenas 2 ciclos para teste
-
-        // Ajusta o timer para iniciar
-        tempoTotal = tempoFoco;
-        tempoRestante = tempoTotal;
-
-        // Atualiza UI
-        atualizarTimer();
-        atualizarArcos();
-        atualizarFocoLabel();
-    }
-
     @FXML
     public void initialize() {
 
@@ -177,8 +159,6 @@ public class principal {
         
         somPadrao.setVolume(1.0);
         somPomodoro.setVolume(1.0);
-
-        testeRapido();
     }
 
     private void atualizarArcos() {
